@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSmart Admin Navigation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animaciones mejoradas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .float-animation {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .shimmer-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Estilos mejorados para la barra lateral del admin */
+        .admin-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 25%, #0f766e 75%, #059669 100%);
+            z-index: 1000;
+            box-shadow: 
+                8px 0 32px rgba(0,0,0,0.12),
+                0 0 0 1px rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            overflow: hidden;
+        }
+
+        .admin-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(132, 204, 22, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .admin-sidebar-container {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            border-radius: 16px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .admin-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -4px;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #84cc16, #22c55e);
+            transform: scaleY(0);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .admin-nav-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.15), rgba(34, 197, 94, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 16px;
+        }
+
+        .admin-nav-link:hover {
+            color: #ffffff;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 
+                0 8px 32px rgba(132, 204, 22, 0.15),
+                0 0 0 1px rgba(132, 204, 22, 0.2);
+        }
+
+        .admin-nav-link:hover::before {
+            transform: scaleY(1);
+        }
+
+        .admin-nav-link:hover::after {
+            opacity: 1;
+        }
+
+        .admin-nav-icon {
+            margin-right: 16px;
+            font-size: 22px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            z-index: 10;
+            position: relative;
+        }
+
+        .admin-nav-link:hover .admin-nav-icon {
+            color: #84cc16;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .admin-content {
+            margin-left: 280px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        /* Estilos mejorados para navegación de clientes */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #84cc16, #22c55e, #06b6d4);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 85%;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, 
+                rgba(132, 204, 22, 0.2) 0%,
+                rgba(34, 197, 94, 0.15) 50%,
+                rgba(6, 182, 212, 0.1) 100%);
+            border: 1px solid rgba(132, 204, 22, 0.4);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 
+                0 15px 35px rgba(132, 204, 22, 0.25),
+                0 5px 15px rgba(34, 197, 94, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-text {
+            position: relative;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .nav-link:hover .nav-text {
+            color: #f0fdf4;
+            text-shadow: 0 0 12px rgba(132, 204, 22, 0.6);
+            transform: translateX(3px);
+        }
+
+        .nav-icon {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .nav-link:hover .nav-icon {
+            color: #84cc16 !important;
+            transform: scale(1.2) rotate(8deg);
+            filter: drop-shadow(0 0 12px rgba(132, 204, 22, 0.8));
+        }
+
+        /* Botones de autenticación mejorados */
+        .auth-button-login {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(132, 204, 22, 0.6);
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-button-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(132, 204, 22, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .auth-button-login:hover::before {
+            left: 100%;
+        }
+
+        .auth-button-login:hover {
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.2), rgba(34, 197, 94, 0.15));
+            border-color: rgba(132, 204, 22, 0.8);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(132, 204, 22, 0.3);
+            color: #f0fdf4 !important;
+        }
+
+        .auth-button-register {
+            background: linear-gradient(135deg, #84cc16, #22c55e, #10b981);
+            color: #0a0a0a !important;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .auth-button-register::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .auth-button-register:hover::before {
+            left: 100%;
+        }
+
+        .auth-button-register:hover {
+            background: linear-gradient(135deg, #a3e635, #84cc16, #22c55e);
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 
+                0 15px 35px rgba(132, 204, 22, 0.4),
+                0 5px 15px rgba(34, 197, 94, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Logo mejorado */
+        .logo-container {
+            position: relative;
+        }
+
+        .logo-glow::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(45deg, #84cc16, #22c55e, #10b981, #84cc16);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: spin 3s linear infinite;
+        }
+
+        .logo-container:hover .logo-glow::before {
+            opacity: 0.7;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Perfil de usuario mejorado */
+        .user-profile-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .user-profile-container:hover {
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.15), rgba(34, 197, 94, 0.1));
+            border-color: rgba(132, 204, 22, 0.3);
+            box-shadow: 0 8px 32px rgba(132, 204, 22, 0.2);
+        }
+
+        /* Efectos de partículas en el fondo */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(132, 204, 22, 0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+        .particle:nth-child(3) { top: 80%; left: 40%; animation-delay: 4s; }
+        .particle:nth-child(4) { top: 40%; left: 60%; animation-delay: 1s; }
+        .particle:nth-child(5) { top: 70%; left: 10%; animation-delay: 3s; }
+
+        /* Menú móvil mejorado */
+        .mobile-menu-button {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-button:hover {
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.2), rgba(34, 197, 94, 0.1));
+            border-color: rgba(132, 204, 22, 0.4);
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 1024px) {
+            .admin-sidebar {
+                width: 260px;
+            }
+            .admin-content {
+                margin-left: 260px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+            .admin-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-green-50 to-emerald-50">
+    <!-- Barra lateral para admin -->
+    <div *ngIf="isLoggedIn() && Auth.getUserDetail()?.roles.includes('admin')" class="admin-sidebar">
+        <div class="admin-sidebar-container">
+            <!-- Logo y título mejorado -->
+            <div class="flex items-center space-x-4 mb-10">
+                <div class="logo-container">
+                    <div class="logo-glow bg-gradient-to-br from-lime-400 via-green-500 to-emerald-600 text-white font-bold shadow-2xl rounded-2xl w-14 h-14 flex justify-center items-center text-xl relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <span class="relative z-10">E</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-2xl tracking-wide">EcoSmart</span>
+                    <div class="text-lime-300 text-sm font-medium flex items-center mt-1">
+                        <span class="mr-2 text-base">🌱</span> 
+                        <span class="bg-gradient-to-r from-lime-400 to-green-400 bg-clip-text text-transparent font-semibold">Admin Panel</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menú de navegación mejorado -->
+            <nav class="flex-1 space-y-2">
+                <a routerLink="/dashboard" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a routerLink="/users" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">groups</span>
+                    <span>Usuarios</span>
+                </a>
+                
+                <a routerLink="/role" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">admin_panel_settings</span>
+                    <span>Roles</span>
+                </a>
+                
+                <a routerLink="/proveedores" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">business</span>
+                    <span>Proveedores</span>
+                </a>
+                
+                <a routerLink="/productos" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">inventory_2</span>
+                    <span>Productos</span>
+                </a>
+                
+                <a routerLink="/compras" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">shopping_cart</span>
+                    <span>Compras</span>
+                </a>
+                
+                <a routerLink="/inventario" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">warehouse</span>
+                    <span>Inventario</span>
+                </a>
+
+                <a routerLink="/cotizaciones-modulo" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">request_quote</span>
+                    <span>Cotizaciones</span>
+                </a>
+                
+                <a routerLink="/ventas" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">point_of_sale</span>
+                    <span>Ventas</span>
+                </a>
+
+                <a routerLink="/comentarios" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">rate_review</span>
+                    <span>Comentarios</span>
+                </a>
+                
+                <a routerLink="/preguntas" class="admin-nav-link">
+                    <span class="admin-nav-icon material-icons">quiz</span>
+                    <span>Preguntas</span>
+                </a>
+            </nav>
+
+            <!-- Perfil del usuario mejorado -->
+            <div *ngIf="Auth.getUserDetail() as userDetail" class="mt-auto pt-6 border-t border-white/10">
+                <div class="flex items-center space-x-3 p-4 rounded-2xl bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border border-white/10">
+                    <div class="bg-gradient-to-br from-lime-400 via-green-500 to-emerald-600 text-white font-bold shadow-xl rounded-2xl w-12 h-12 flex justify-center items-center text-sm relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <span class="relative z-10">{{userDetail!.fullName[0].toUpperCase()}}</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-white text-sm font-bold">{{userDetail?.fullName}}</div>
+                        <div class="text-lime-300 text-xs bg-gradient-to-r from-lime-500/20 to-green-500/20 px-3 py-1 rounded-full mt-1 border border-lime-400/20">
+                            {{userDetail?.roles}}
+                        </div>
+                    </div>
+                </div>
+                <button (click)="logout()" class="w-full mt-4 text-white bg-gradient-to-r from-red-500/20 to-red-600/20 hover:from-red-500/30 hover:to-red-600/30 py-3 rounded-2xl text-sm font-semibold flex items-center justify-center transition-all duration-300 border border-red-400/20 hover:border-red-400/40">
+                    <span class="material-icons mr-2 text-lg">logout</span>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div [class.admin-content]="isLoggedIn() && Auth.getUserDetail()?.roles.includes('admin')">
+        <!-- Barra de navegación superior -->
+        <div *ngIf="!isLoggedIn() || !Auth.getUserDetail()?.roles.includes('admin')" class="shadow-2xl border-b border-emerald-200/30 backdrop-blur-md relative">
+            <!-- Partículas de fondo -->
+            <div class="particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+
+            <nav class="px-8 md:px-16 lg:px-24 py-6 bg-gradient-to-r from-slate-900 via-emerald-800 to-teal-900 relative overflow-hidden"
+                 style="background: linear-gradient(135deg, #0f172a 0%, #059669 35%, #16a34a 65%, #0f766e 100%); min-height: 90px;">
+
+                <!-- Efectos de fondo mejorados -->
+                <div class="absolute inset-0 opacity-20">
+                    <div class="absolute top-4 left-10 w-40 h-40 bg-gradient-to-br from-lime-300 to-green-400 rounded-full blur-3xl pulse-glow"></div>
+                    <div class="absolute top-12 right-20 w-32 h-32 bg-gradient-to-br from-emerald-300 to-teal-400 rounded-full blur-3xl pulse-glow" style="animation-delay: 1.5s;"></div>
+                    <div class="absolute bottom-6 left-1/3 w-28 h-28 bg-gradient-to-br from-green-300 to-emerald-400 rounded-full blur-3xl pulse-glow" style="animation-delay: 3s;"></div>
+                    <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-gradient-to-br from-lime-400 to-green-500 rounded-full blur-2xl pulse-glow" style="animation-delay: 0.5s;"></div>
+                </div>
+
+                <div class="flex items-center justify-between w-full relative z-20">
+                    <!-- Logo mejorado -->
+                    <a routerLink="/" class="flex items-center space-x-4 hover:scale-105 transition-all duration-700 group">
+                        <div class="logo-container relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-lime-300/40 to-green-400/40 rounded-2xl blur-xl group-hover:from-lime-300/60 group-hover:to-green-400/60 transition-all duration-700 pulse-glow"></div>
+                            <div class="relative bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm rounded-2xl p-3 border border-white/30 group-hover:border-lime-300/60 transition-all duration-700 logo-glow">
+                                <div class="h-12 w-12 bg-gradient-to-br from-lime-400 via-green-500 to-emerald-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-2xl relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-white/25 to-transparent"></div>
+                                    <span class="relative z-10">E</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block">
+                            <span class="text-white font-bold text-2xl tracking-wide">EcoSmart</span>
+                            <div class="text-lime-200 text-sm font-medium flex items-center mt-1">
+                                <span class="mr-2 text-base">🌱</span> 
+                                <span class="bg-gradient-to-r from-lime-300 to-green-300 bg-clip-text text-transparent font-semibold">Smart Waste Solutions</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Navegación para clientes -->
+                    <div class="hidden lg:flex items-center space-x-3 xl:space-x-4" *ngIf="isLoggedIn() && !Auth.getUserDetail()?.roles.includes('admin')">
+                        <a mat-button routerLink="/" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">home</span>
+                                <span class="nav-text">Inicio</span>
+                            </div>
+                        </a>
+                        
+                        <a mat-button routerLink="/sobre-nosotros" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">info</span>
+                                <span class="nav-text">Sobre Nosotros</span>
+                            </div>
+                        </a>
+                        
+                        <a mat-button routerLink="/cotizacion" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">request_quote</span>
+                                <span class="nav-text">Cotización</span>
+                            </div>
+                        </a>
+                        
+                        <a mat-button routerLink="/contactanos" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">contact_mail</span>
+                                <span class="nav-text">Contáctanos</span>
+                            </div>
+                        </a>
+
+                        <a mat-button routerLink="/cliente-producto" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">contact_mail</span>
+                                <span class="nav-text">Mi Producto</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Navegación para invitados -->
+                    <div class="hidden lg:flex items-center space-x-3 xl:space-x-4" *ngIf="!isLoggedIn()">
+                        <a mat-button routerLink="/" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">home</span>
+                                <span class="nav-text">Inicio</span>
+                            </div>
+                        </a>
+                        
+                        <a mat-button routerLink="/sobre-nosotros" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">info</span>
+                                <span class="nav-text">Sobre Nosotros</span>
+                            </div>
+                        </a>
+                        
+                        <a mat-button routerLink="/cotizacion" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">request_quote</span>
+                                <span class="nav-text">Cotización</span>
+                            </div>
+                        </a>
+                        
+                        <a mat-button routerLink="/contactanos" class="nav-link relative px-5 py-4 group">
+                            <div class="flex items-center relative z-10">
+                                <span class="nav-icon material-icons mr-3 text-white">contact_mail</span>
+                                <span class="nav-text">Contáctanos</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Perfil de usuario (logged in) -->
+                    @if(isLoggedIn() && !Auth.getUserDetail()?.roles.includes('admin')){
+                    <div *ngIf="Auth.getUserDetail() as userDetail" class="relative z-10">
+                        <div class="flex gap-4 items-center">
+                            <a [matMenuTriggerFor]="menu"
+                                class="user-profile-container flex gap-4 cursor-pointer items-center group rounded-3xl p-4 transition-all duration-700 border">
+                                <div class="relative">
+                                    <div class="bg-gradient-to-br from-lime-400 via-green-500 to-emerald-600 text-white font-bold shadow-2xl rounded-2xl w-14 h-14 flex justify-center items-center text-lg transform group-hover:scale-110 transition-all duration-500 ring-2 ring-lime-300/40 group-hover:ring-lime-300/70 relative overflow-hidden">
+                                        <div class="absolute inset-0 bg-gradient-to-br from-white/25 to-transparent"></div>
+                                        <span class="relative z-10">{{userDetail!.fullName[0].toUpperCase()}}</span>
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-br from-lime-400 to-green-500 rounded-full border-2 border-white shadow-lg">
+                                        <div class="w-full h-full bg-lime-400 rounded-full animate-ping opacity-75"></div>
+                                    </div>
+                                </div>
+                                <div class="text-white flex flex-col">
+                                    <h1 class="p-0 m-0 font-bold text-base group-hover:text-lime-100 transition-colors duration-300 text-white">
+                                        {{userDetail?.fullName}}</h1>
+                                    <p class="p-0 m-0 font-semibold text-sm text-lime-200 bg-gradient-to-r from-green-500/30 to-emerald-500/30 px-4 py-1 rounded-full mt-1 border border-lime-300/30">
+                                        <span class="mr-1">🛡️</span>{{userDetail?.roles}}
+                                    </p>
+                                </div>
+                                <span class="nav-icon material-icons text-lime-200 group-hover:text-lime-300 transition-all duration-300 ml-2 group-hover:rotate-180 text-2xl">keyboard_arrow_down</span>
+                            </a>
+
+                            <mat-menu #menu="matMenu" class="mt-2">
+                                <div class="bg-gradient-to-br from-white via-green-50 to-emerald-50 rounded-3xl shadow-2xl border border-green-200 overflow-hidden backdrop-blur-md">
+                                    <div class="bg-gradient-to-r from-green-600 to-emerald-700 p-4 text-white">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-lg">🌿</span>
+                                            <span class="text-base font-bold text-white">Cuenta Eco</span>
+                                        </div>
+                                    </div>
+                                    <button [routerLink]="['account', userDetail.id]" mat-menu-item
+                                        class="flex items-center px-6 py-4 hover:bg-green-100 transition-all duration-300 group border-b border-green-100/70">
+                                        <span class="material-icons text-green-600 mr-4 group-hover:scale-110 transition-transform duration-300 text-xl">account_circle</span>
+                                        <span class="font-semibold text-gray-700 text-base">Ver Perfil</span>
+                                    </button>
+                                    <button [routerLink]="['change-password']" mat-menu-item
+                                        class="flex items-center px-6 py-4 hover:bg-amber-100 transition-all duration-300 group border-b border-green-100/70">
+                                        <span class="material-icons text-amber-600 mr-4 group-hover:scale-110 transition-transform duration-300 text-xl">lock_reset</span>
+                                        <span class="font-semibold text-gray-700 text-base">Cambiar Contraseña</span>
+                                    </button>
+                                    <button (click)="logout()" mat-menu-item
+                                        class="flex items-center px-6 py-4 hover:bg-red-100 transition-all duration-300 group">
+                                        <span class="material-icons text-red-600 mr-4 group-hover:scale-110 transition-transform duration-300 text-xl">logout</span>
+                                        <span class="font-semibold text-gray-700 text-base">Cerrar Sesión</span>
+                                    </button>
+                                </div>
+                            </mat-menu>
+                        </div>
+                    </div>
+                    }@else if (!isLoggedIn()) {
+                    <!-- Botones de autenticación mejorados -->
+                    <div class="relative z-10">
+                        <div class="flex gap-4 items-center">
+                            <a mat-button routerLink="/login"
+                                class="auth-button-login px-8 py-3 rounded-2xl font-bold transition-all duration-500 backdrop-blur-sm group relative overflow-hidden text-base">
+                                <span class="relative z-10">Iniciar Sesión</span>
+                            </a>
+                        </div>
+                    </div>
+                    }
+
+                    <!-- Botón de menú móvil mejorado -->
+                    <button class="mobile-menu-button lg:hidden text-white p-4 rounded-2xl transition-all duration-300 ml-4 group">
+                        <span class="material-icons group-hover:text-lime-300 transition-colors duration-300 text-2xl">menu</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Script para efectos adicionales -->
+    <script>
+        // Efecto de partículas flotantes adicionales
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agregar más interactividad si es necesario
+            const navLinks = document.querySelectorAll('.nav-link, .admin-nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform += ' rotateX(5deg)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = this.style.transform.replace(' rotateX(5deg)', '');
+                });
+            });
+
+            // Efecto de ondas en los botones
+            const buttons = document.querySelectorAll('.auth-button-login, .auth-button-register');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.6);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        left: ${x}px;
+                        top: ${y}px;
+                        width: ${size}px;
+                        height: ${size}px;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+
+        // Agregar animación de ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
